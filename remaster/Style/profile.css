@@ -1,4 +1,4 @@
-body { --accent: rgb(255 174 95); --accent-deep: #b25a00; height: 320vh; }
+body { --accent: rgb(255 174 95); --accent-deep: #b25a00; height: 560vh; }
 #wrap {
     position: absolute;
     inset: 5vh max(8vw, 44px) calc(var(--edge) + 4.2rem);
@@ -40,4 +40,9 @@ section {
     #wrap { gap: 2vh; inset-block: 3vh 4rem; }
     section { grid-template: minmax(0, 1fr) / auto auto 1fr; gap: 3vw; }
     #laptop-icon { grid-column: auto; }
+}
+
+/* 터치는 한 번에 멀리 움직이므로 스크롤 길이를 줄인다 */
+@media (pointer: coarse) {
+    body { height: 320vh; }
 }

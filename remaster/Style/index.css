@@ -3,7 +3,7 @@ body {
     --head: 17vh;
     --h1: clamp(3rem, min(11vh, 13vw), 6rem);
     --side: clamp(20px, 8vw, 140px);
-    height: calc(100vh + (var(--stops) - 1) * 90vh);
+    height: calc(100vh + (var(--stops) - 1) * 180vh);
 }
 
 #logo {
@@ -178,4 +178,9 @@ body {
     .items { top: calc(var(--head) + var(--h1) + 4vh); }
     #cats .items { --dia: min(20vw, 36vh); top: calc(var(--head) + var(--h1) + 4vh); }
     .next { bottom: 10px; font-size: 1rem; }
+}
+
+/* 터치는 한 번에 멀리 움직이므로 스크롤 길이를 줄인다 */
+@media (pointer: coarse) {
+    body { height: calc(100vh + (var(--stops) - 1) * 90vh); }
 }

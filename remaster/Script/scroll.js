@@ -6,8 +6,24 @@ const smooth = x => { x = clamp(x); return x * x * (3 - 2 * x); };
 const maxScroll = () => Math.max(1, document.documentElement.scrollHeight - innerHeight);
 const getScroll = () => clamp(scrollY / maxScroll());
 
-function scrollToRate(p) {
-    scrollTo({ top: p * maxScroll(), behavior: calm.matches ? "auto" : "smooth" });
+const touch = matchMedia("(pointer: coarse)");
+
+// p 위치까지 ms 동안 천천히 스크롤한다. 사용자가 움직이면 멈춘다.
+let gliding = 0;
+for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
+    addEventListener(type, () => cancelAnimationFrame(gliding), { passive: true });
+
+function scrollToRate(p, ms = 1800) {
+    cancelAnimationFrame(gliding);
+    if (calm.matches) return scrollTo(0, p * maxScroll());
+
+    if (touch.matches) ms *= .55;
+    const from = getScroll(), begin = performance.now();
+    gliding = requestAnimationFrame(function step(time) {
+        const k = clamp((time - begin) / ms);
+        scrollTo(0, (from + (p - from) * smooth(k)) * maxScroll());
+        if (k < 1) gliding = requestAnimationFrame(step);
+    });
 }
 
 // draw(p)를 스크롤에 맞춰 부른다. 값은 목표 위치를 부드럽게 따라간다.

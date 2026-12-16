@@ -16,18 +16,5 @@ onScrollRate(p => {
 
 // 원본처럼 들어오면 끝까지 저절로 스크롤된다. 사용자가 움직이면 멈춘다.
 addEventListener("load", () => {
-    if (scrollY > 0) return;
-    if (calm.matches) return scrollTo(0, maxScroll());
-
-    let stop = false;
-    for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
-        addEventListener(type, () => stop = true, { once: true, passive: true });
-
-    const begin = performance.now();
-    requestAnimationFrame(function step(time) {
-        if (stop) return;
-        const k = clamp((time - begin) / 2600);
-        scrollTo(0, smooth(k) * maxScroll());
-        if (k < 1) requestAnimationFrame(step);
-    });
+    if (scrollY === 0) scrollToRate(1, 4500);
 });

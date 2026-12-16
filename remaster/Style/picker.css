@@ -1,4 +1,4 @@
-body { height: calc(100vh + (var(--n) - 1) * 45vh); }
+body { height: calc(100vh + (var(--n) - 1) * 90vh); }
 body.history { --accent: rgb(0 214 143); --accent-deep: #00754d; }
 #wrap {
     position: absolute;
@@ -77,4 +77,9 @@ body.history { --accent: rgb(0 214 143); --accent-deep: #00754d; }
     .pick { border-radius: 9px; font-size: .78rem; }
     .pick[aria-current="true"] { translate: none; }
     .hist-list h2 { font-size: 1.7rem; }
+}
+
+/* 터치는 한 번에 멀리 움직이므로 스크롤 길이를 줄인다 */
+@media (pointer: coarse) {
+    body { height: calc(100vh + (var(--n) - 1) * 45vh); }
 }

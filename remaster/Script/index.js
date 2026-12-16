@@ -49,7 +49,7 @@ document.querySelectorAll("[data-go]").forEach(button =>
     button.addEventListener("click", () => scrollToRate(button.dataset.go / LAST)));
 
 function onReturn() {
-    scrollToRate(0);
+    scrollToRate(0, 2600);
     document.getElementById("to-logo").textContent = "한 번 더 해보실래요?";
 }
 logo.addEventListener("click", onReturn);
