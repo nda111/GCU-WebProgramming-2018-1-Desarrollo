@@ -58,6 +58,7 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 
 /* 원본으로 가는 플로팅 버튼 */
 #to-original {
+    justify-content: flex-start; /* 언어를 바꿀 때 "2018"은 제자리에 있도록 */
     position: fixed;
     left: var(--edge);
     bottom: calc(var(--edge) + env(safe-area-inset-bottom));
@@ -152,7 +153,6 @@ html[lang="ko"] [lang="en"], html[lang="en"] [lang="ko"] { display: none; }
     padding: 6px;
     color: var(--navy);
 }
-#lang { view-transition-name: lang; }
 /* 종이색 번짐: 평소 배경에서는 보이지 않고, 사진이나 글 위를 지날 때만 글자를 떼어 놓는다 */
 #lang svg { filter: drop-shadow(0 0 5px var(--paper)) drop-shadow(0 0 2px var(--paper)); }
 #veil .lang-copy { position: absolute; color: var(--on-veil); }
@@ -169,11 +169,6 @@ html.snap :is(.glyph, .cut) { transition: none !important; }
     #lang:hover, #lang:focus-visible { opacity: 1; }
 }
 @media (max-height: 480px) { #lang, #veil .lang-copy { top: 6px; } }
-
-/* 글은 화면 전체가 cross-fade되고, 버튼은 위의 자체 전환을 쓴다 */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
-::view-transition-old(lang), ::view-transition-old(next) { display: none; }
-::view-transition-new(lang), ::view-transition-new(next) { animation: none; }
 
 /* 좁은 화면에서는 제목이 버튼을 비켜난다 */
 @media (max-width: 900px) {

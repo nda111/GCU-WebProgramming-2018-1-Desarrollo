@@ -155,7 +155,6 @@ body {
     font-size: clamp(1.1rem, 2.6vh, 1.5rem);
     color: var(--navy);
     animation: nudge 2.4s ease-in-out infinite;
-    view-transition-name: next;
 }
 @keyframes nudge { 50% { translate: -50% calc((1 - var(--q, 0)) * 10px); } }
 #next .label {

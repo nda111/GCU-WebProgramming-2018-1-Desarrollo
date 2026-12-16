@@ -39,6 +39,46 @@
         }
         document.dispatchEvent(new Event("langchange"));
     }
+    // 보이는 글만 제자리에서 cross-fade한다. 나가는 글을 같은 칸에 띄워 들어오는 글과 겹친다.
+    // (View Transitions는 모바일 주소창 때문에 화면 아래에 고정된 버튼이 튀어 쓰지 않는다)
+    let finish = () => {};
+    function crossFade(lang) {
+        finish();
+        const timing = { duration: 450, easing: "ease" };
+        const visible = node => {
+            const box = node.getBoundingClientRect();
+            return box.width && box.bottom > 0 && box.top < innerHeight;
+        };
+        const texts = [...document.body.querySelectorAll("[lang]")].filter(node => !node.closest("#next"));
+        const leaving = texts.filter(node => node.lang !== lang && visible(node))
+            .map(node => ({ node, box: node.getBoundingClientRect() }));
+        const pill = document.getElementById("to-original");
+        const before = pill?.offsetWidth;
+
+        apply(lang);
+
+        const running = texts.filter(node => node.lang === lang && visible(node))
+            .map(node => node.animate([{ opacity: 0 }, { opacity: 1 }], timing));
+        for (const { node, box } of leaving) {
+            node.style.cssText = `display:block; position:absolute; left:0; top:0; width:${Math.ceil(box.width)}px; pointer-events:none`;
+            const now = node.getBoundingClientRect();
+            const into = node.parentElement.querySelector(`:scope > [lang="${lang}"]`).getBoundingClientRect();
+            const align = getComputedStyle(node.parentElement).textAlign;
+            const x = align === "right" ? into.right - box.width : into.left;
+            node.style.left = x - now.left + "px";
+            node.style.top = into.top + (into.height - box.height) / 2 - now.top + "px";
+            running.push(node.animate([{ opacity: 1 }, { opacity: 0 }], { ...timing, fill: "forwards" }));
+        }
+        if (pill) running.push(pill.animate([{ width: before + "px" }, { width: pill.offsetWidth + "px" }], timing));
+
+        const end = finish = () => {
+            running.forEach(animation => animation.cancel());
+            leaving.forEach(({ node }) => node.removeAttribute("style"));
+            finish = () => {};
+        };
+        Promise.all(running.map(animation => animation.finished)).then(end, () => {});
+    }
+
     apply(preferred());
     root.append(button);
     document.addEventListener("DOMContentLoaded", () => apply(root.lang));
@@ -47,8 +87,8 @@
         const lang = root.lang === "ko" ? "en" : "ko";
         try { localStorage.setItem(KEY, lang); } catch { }
         const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (document.startViewTransition && !still) document.startViewTransition(() => apply(lang));
-        else apply(lang);
+        if (still) apply(lang);
+        else crossFade(lang);
     });
 
     // 뒤로 가기로 되살아난 페이지도 마지막에 고른 언어를 따른다
