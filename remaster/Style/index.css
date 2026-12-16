@@ -194,9 +194,7 @@ html[lang="ko"] #next [lang="en"], html[lang="en"] #next [lang="ko"] { opacity: 
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    border: 2px solid #fff;
-    background: cornflowerblue;
-    box-shadow: 0 2px 8px rgb(0 0 90 / .35);
+    background: rgb(0 0 90 / .28);
     scale: 0;
     transition: scale .2s var(--ease);
 }
