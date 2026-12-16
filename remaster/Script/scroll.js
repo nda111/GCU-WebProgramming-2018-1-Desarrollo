@@ -57,16 +57,7 @@ function onScrollRate(draw) {
     }
     addEventListener("scroll", wake, { passive: true });
     addEventListener("resize", () => { paint(); wake(); });
-    addEventListener("pageshow", wake);
+    // 뒤로 가기로 돌아오면 복원된 위치에서 바로 시작한다
+    addEventListener("pageshow", () => { now = getScroll(); paint(); wake(); });
     paint();
 }
-
-// 리마스터 첫 화면에서 들어왔다면 보던 스크롤 위치로 되돌아간다.
-document.getElementById("back")?.addEventListener("click", event => {
-    const home = new URL("./", location.href).href;
-    const from = document.referrer.split(/[?#]/)[0];
-    if (from === home || from === home + "index.html") {
-        event.preventDefault();
-        history.back();
-    }
-});

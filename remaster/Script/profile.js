@@ -10,8 +10,8 @@ laptop.querySelectorAll("path, line, rect, circle, ellipse, polygon, polyline").
 
 onScrollRate(p => {
     logo.style.setProperty("--a", smooth(p / .25));
-    rows.forEach((row, i) => row.style.setProperty("--a", smooth((p - .25 - i * .07) / .14)));
-    laptop.style.setProperty("--a", smooth((p - .6) / .4));
+    rows.forEach((row, i) => row.style.setProperty("--a", smooth((p - .2 - i * .08) / .16)));
+    laptop.style.setProperty("--a", smooth((p - .55) / .45));
 });
 
 // 원본처럼 들어오면 끝까지 저절로 스크롤된다. 사용자가 움직이면 멈춘다.

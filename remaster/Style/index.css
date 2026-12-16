@@ -42,7 +42,7 @@ body {
     font-size: calc(var(--h1) * .78);
     letter-spacing: -.03em;
     color: #00008a;
-    transform: translateX(calc(var(--d, 0) * var(--from, -1) * -60vw));
+    transform: translateX(calc(var(--d, 0) * var(--from, -1) * -44vw));
 }
 #line {
     position: absolute;
@@ -85,7 +85,7 @@ body {
         inset 0 0 0 1px rgb(255 255 255 / .5),
         0 calc(var(--dia) * .07) calc(var(--dia) * .2) color-mix(in srgb, var(--c) 45%, transparent);
     /* 장면이 멀어질수록 원들이 서로 다른 속도로 흩어진다 */
-    translate: 0 calc(var(--d, 0) * var(--k, 1) * -34vh);
+    translate: 0 calc(var(--d, 0) * var(--k, 1) * -26vh);
     transition: scale .5s var(--ease), box-shadow .5s var(--ease);
 }
 .item:hover, .item:focus-visible {
@@ -129,7 +129,7 @@ body {
     top: calc(var(--head) + var(--h1) + 14vh);
     width: min(80vw, 520px);
     height: clamp(72px, 14vh, 120px);
-    translate: -50% calc(var(--d, 0) * -30vh);
+    translate: -50% calc(var(--d, 0) * -24vh);
     font-size: clamp(1.3rem, 4vw, 2rem);
     font-weight: 800;
     letter-spacing: .04em;

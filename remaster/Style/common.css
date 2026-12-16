@@ -35,6 +35,9 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 /* 화면에 고정된 무대. 스크롤 길이는 body 높이가 정한다. */
 .stage { position: fixed; inset: 0; overflow: hidden; }
 
+/* 페이지를 넘어갈 때 화면을 덮는 색 */
+#veil { position: fixed; inset: 0; z-index: 100; display: none; }
+
 /* 유리 느낌의 알약 버튼 */
 .pill {
     display: inline-flex;

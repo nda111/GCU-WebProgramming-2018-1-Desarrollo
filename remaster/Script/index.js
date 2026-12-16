@@ -18,18 +18,18 @@ function draw(p) {
 
     scenes.forEach((scene, i) => {
         const d = t - i;
-        const v = smooth((.56 - Math.abs(d)) / .28);
+        const v = smooth((.56 - Math.abs(d)) / .4);
         glows[i].style.setProperty("--v", smooth(1 - Math.abs(d)));
         scene.style.setProperty("--v", v);
-        scene.style.setProperty("--d", Math.sign(d) * Math.max(0, Math.abs(d) - .2));
+        scene.style.setProperty("--d", d); // 멈추는 구간 없이 계속 움직인다
         scene.classList.toggle("on", v > 0);
     });
 
     // 로고: 첫 구간에서 그려지고, 다음 구간에서 머리글 자리로 올라간다
     for (const { path, length } of strokes)
-        path.style.strokeDashoffset = length * (1 - clamp(t / .85));
+        path.style.strokeDashoffset = length * (1 - clamp(t));
 
-    const up = smooth((t - 1.15) / .6);
+    const up = clamp(t - 1);
     const w = logo.offsetWidth, h = logo.offsetHeight;
     const small = Math.min(innerWidth * .62, innerHeight * .62, 460) / w;
     const y = mix(innerHeight * .42 - h / 2, innerHeight * .045, up);
@@ -37,7 +37,7 @@ function draw(p) {
 
     // 선: 이웃한 두 장면의 위치를 잇는다
     const i = Math.min(LAST - 1, Math.floor(t));
-    const k = smooth((t - i - .2) / .6);
+    const k = t - i;
     const side = parseFloat(getComputedStyle(scenes[2].querySelector("h1")).left);
     const span = innerWidth - side * 2;
     line.style.left = side + span * mix(lines[i][0], lines[i + 1][0], k) + "px";
