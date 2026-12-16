@@ -206,8 +206,8 @@ html.riding > * { pointer-events: none; }
 
 /* 세로로 긴 화면: 원을 삼각형과 2x2로 모은다 */
 @media (max-aspect-ratio: 1/1) {
-    body { --head: 13vh; --h1: clamp(3rem, 9vh, 6rem); }
-    .items { --dia: min(40vw, 20.5vh); width: calc(var(--dia) * 2.1); height: calc(var(--dia) * 2.5); top: calc(var(--head) + var(--h1) + 3.5vh); }
+    body { --head: 14vh; --h1: clamp(2.5rem, 6.6vh, 5rem); --side: clamp(32px, 11vw, 140px); }
+    .items { --dia: min(32vw, 16.5vh); width: calc(var(--dia) * 2.1); height: calc(var(--dia) * 2.5); top: calc(var(--head) + var(--h1) + 5.5vh); }
     .item:nth-child(1) { --x: 0; --y: 0; }
     .item:nth-child(2) { --x: 1.08; --y: .55; }
     .item:nth-child(3) { --x: .2; --y: 1.12; }
@@ -215,19 +215,21 @@ html.riding > * { pointer-events: none; }
     #project .item:nth-child(2) { --x: 1.08; --y: 0; }
     #project .item:nth-child(3) { --x: .9; --y: 1.12; }
     .item { font-size: calc(var(--dia) * .19); }
-    #cats .items { --dia: min(40vw, 21.5vh); width: calc(var(--dia) * 2.15); margin-left: calc(var(--dia) * -1.075); top: calc(var(--head) + var(--h1) + 3vh); }
+    #cats .items { --dia: min(32vw, 16.5vh); width: calc(var(--dia) * 2.15); margin-left: calc(var(--dia) * -1.075); top: calc(var(--head) + var(--h1) + 5vh); }
     #cats .item:nth-child(1) { --x: 0; --y: 0; }
     #cats .item:nth-child(2) { --x: 1.15; --y: 0; }
-    #cats .item:nth-child(3) { --x: 0; --y: 1.24; }
-    #cats .item:nth-child(4) { --x: 1.15; --y: 1.24; }
+    #cats .item:nth-child(3) { --x: 0; --y: 1.32; }
+    #cats .item:nth-child(4) { --x: 1.15; --y: 1.32; }
     #cats .item span { bottom: -1.5em; }
-    #next { --bottom: calc(5.2rem + env(safe-area-inset-bottom)); }
+    #next { --bottom: calc(4.6rem + env(safe-area-inset-bottom)); font-size: clamp(1rem, 2vh, 1.3rem); }
+    #next .label:first-child { font-size: clamp(1.15rem, 2.5vh, 1.6rem); }
+    #blog-item { width: min(64vw, 420px); height: clamp(60px, 9vh, 100px); font-size: clamp(1.1rem, 4.4vw, 1.7rem); }
 }
 /* 가로로 눕힌 휴대폰 */
 @media (max-height: 480px) {
     body { --head: 17vh; --h1: 2.8rem; }
-    .items { top: calc(var(--head) + var(--h1) + 4vh); }
-    #cats .items { --dia: min(20vw, 36vh); top: calc(var(--head) + var(--h1) + 4vh); }
+    .items { --dia: min(17vw, 28vh); top: calc(var(--head) + var(--h1) + 4vh); }
+    #cats .items { --dia: min(18vw, 31vh); top: calc(var(--head) + var(--h1) + 4vh); }
     #next { --bottom: 10px; font-size: 1rem; }
 }
 
