@@ -1,0 +1,181 @@
+body {
+    --stops: 6;
+    --head: 17vh;
+    --h1: clamp(3rem, min(11vh, 13vw), 6rem);
+    --side: clamp(20px, 8vw, 140px);
+    height: calc(100vh + (var(--stops) - 1) * 90vh);
+}
+
+#logo {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    z-index: 3;
+    width: min(82vw, 1100px);
+    padding: 0;
+    transform-origin: 50% 0;
+    will-change: transform;
+}
+#logo svg { display: block; width: 100%; overflow: visible; }
+#logo svg { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px; }
+#logo .ghost { stroke: rgb(0 0 90 / .09); }
+#logo .ink { stroke: var(--navy); }
+
+/* 장면: --v는 보이는 정도, --d는 장면 중심에서 벗어난 거리 */
+.scene { position: absolute; inset: 0; opacity: var(--v, 0); visibility: hidden; }
+.scene.on { visibility: visible; }
+.glow {
+    position: absolute;
+    inset: 0;
+    opacity: var(--v, 0);
+    background:
+        radial-gradient(55vmax 48vmax at var(--gx, 90%) 20%, var(--g1), transparent 70%),
+        radial-gradient(45vmax 40vmax at calc(100% - var(--gx, 90%)) 100%, var(--g2), transparent 70%);
+}
+.scene h1 {
+    position: absolute;
+    top: var(--head);
+    left: var(--side);
+    right: var(--side);
+    height: var(--h1);
+    line-height: var(--h1);
+    font-size: calc(var(--h1) * .78);
+    letter-spacing: -.03em;
+    color: #00008a;
+    transform: translateX(calc(var(--d, 0) * var(--from, -1) * -60vw));
+}
+#line {
+    position: absolute;
+    z-index: 2;
+    top: calc(var(--head) + var(--h1));
+    left: 0;
+    height: 5px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #00008a, cornflowerblue);
+}
+
+.items {
+    position: absolute;
+    top: calc(var(--head) + var(--h1) + 5vh);
+    left: var(--side);
+    width: calc(var(--dia) * 3.3);
+    height: calc(var(--dia) * 1.35);
+    --dia: min(19vw, 32vh, 300px);
+}
+#project .items { left: auto; right: var(--side); }
+#project h1 { text-align: right; --from: 1; }
+
+.item {
+    position: absolute;
+    left: calc(var(--x) * var(--dia));
+    top: calc(var(--y) * var(--dia));
+    width: var(--dia);
+    height: var(--dia);
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: calc(var(--dia) * .17);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    color: var(--on, var(--ink));
+    background:
+        radial-gradient(circle at 32% 24%, rgb(255 255 255 / .65), transparent 46%),
+        linear-gradient(150deg, color-mix(in srgb, var(--c) 78%, white), var(--c) 60%, color-mix(in srgb, var(--c) 86%, black));
+    box-shadow:
+        inset 0 0 0 1px rgb(255 255 255 / .5),
+        0 calc(var(--dia) * .07) calc(var(--dia) * .2) color-mix(in srgb, var(--c) 45%, transparent);
+    /* 장면이 멀어질수록 원들이 서로 다른 속도로 흩어진다 */
+    translate: 0 calc(var(--d, 0) * var(--k, 1) * -34vh);
+    transition: scale .5s var(--ease), box-shadow .5s var(--ease);
+}
+.item:hover, .item:focus-visible {
+    scale: 1.06;
+    box-shadow:
+        inset 0 0 0 4px rgb(255 255 255 / .85),
+        0 calc(var(--dia) * .1) calc(var(--dia) * .32) color-mix(in srgb, var(--c) 70%, transparent);
+}
+.item:nth-child(1) { --x: 0; --y: 0; --k: .7; }
+.item:nth-child(2) { --x: 1.15; --y: .33; --k: 1.3; }
+.item:nth-child(3) { --x: 2.3; --y: .06; --k: 1; }
+
+#cats .items { --dia: min(20.5vw, 40vh, 330px); left: 50%; width: calc(var(--dia) * 4.2); margin-left: calc(var(--dia) * -2.1); top: calc(var(--head) + var(--h1) + 7vh); }
+#cats .item { --y: 0; --on: #fff; }
+#cats .item:nth-child(1) { --x: 0; --k: .7; }
+#cats .item:nth-child(2) { --x: 1.067; --k: 1.1; }
+#cats .item:nth-child(3) { --x: 2.133; --k: .9; }
+#cats .item:nth-child(4) { --x: 3.2; --k: 1.3; }
+#cats svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#cats svg path {
+    fill: rgb(255 255 255 / .9);
+    stroke: #fff;
+    stroke-width: 18px;
+    stroke-miterlimit: 10;
+    stroke-dasharray: 700;
+    stroke-dashoffset: 700;
+    transition: fill .5s, stroke-dashoffset .8s;
+}
+#cats .item:hover path, #cats .item:focus-visible path { fill: var(--fur); stroke-dashoffset: 0; }
+#cats .item span {
+    position: absolute;
+    bottom: -1.9em;
+    font-size: clamp(.95rem, calc(var(--dia) * .09), 1.4rem);
+    color: var(--ink);
+}
+
+#blog h1 { text-align: center; --from: 0; }
+#blog-item {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--head) + var(--h1) + 14vh);
+    width: min(80vw, 520px);
+    height: clamp(72px, 14vh, 120px);
+    translate: -50% calc(var(--d, 0) * -30vh);
+    font-size: clamp(1.3rem, 4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: .04em;
+    color: #08722a;
+    border-color: #6bff77;
+    box-shadow: 0 0 0 1px #6bff77, 0 14px 60px rgb(107 255 119 / .45);
+}
+#blog-item:hover { box-shadow: 0 0 0 2px #6bff77, 0 0 100px #6bff77; }
+
+/* 다음 장면으로 가는 버튼 */
+.next {
+    position: absolute;
+    left: 50%;
+    bottom: calc(5vh + env(safe-area-inset-bottom));
+    translate: -50% 0;
+    z-index: 5;
+    font-family: TmonMonsori, "Pretendard Variable", sans-serif;
+    font-size: clamp(1.1rem, 2.6vh, 1.5rem);
+    color: var(--navy);
+}
+#intro .next { bottom: auto; top: 62vh; font-size: clamp(1.3rem, 3.4vh, 2rem); animation: nudge 2.4s ease-in-out infinite; }
+@keyframes nudge { 50% { margin-top: 10px; } }
+
+/* 세로로 긴 화면: 원을 삼각형과 2x2로 모은다 */
+@media (max-aspect-ratio: 1/1) {
+    body { --head: 13vh; --h1: clamp(3rem, 9vh, 6rem); }
+    .items { --dia: min(40vw, 20.5vh); width: calc(var(--dia) * 2.1); height: calc(var(--dia) * 2.5); top: calc(var(--head) + var(--h1) + 3.5vh); }
+    .item:nth-child(1) { --x: 0; --y: 0; }
+    .item:nth-child(2) { --x: 1.08; --y: .55; }
+    .item:nth-child(3) { --x: .2; --y: 1.12; }
+    #project .item:nth-child(1) { --x: 0; --y: .55; }
+    #project .item:nth-child(2) { --x: 1.08; --y: 0; }
+    #project .item:nth-child(3) { --x: .9; --y: 1.12; }
+    .item { font-size: calc(var(--dia) * .19); }
+    #cats .items { --dia: min(40vw, 21.5vh); width: calc(var(--dia) * 2.15); margin-left: calc(var(--dia) * -1.075); top: calc(var(--head) + var(--h1) + 3vh); }
+    #cats .item:nth-child(1) { --x: 0; --y: 0; }
+    #cats .item:nth-child(2) { --x: 1.15; --y: 0; }
+    #cats .item:nth-child(3) { --x: 0; --y: 1.24; }
+    #cats .item:nth-child(4) { --x: 1.15; --y: 1.24; }
+    #cats .item span { bottom: -1.5em; }
+    .next { bottom: calc(5.2rem + env(safe-area-inset-bottom)); }
+}
+/* 가로로 눕힌 휴대폰 */
+@media (max-height: 480px) {
+    body { --head: 17vh; --h1: 2.8rem; }
+    .items { top: calc(var(--head) + var(--h1) + 4vh); }
+    #cats .items { --dia: min(20vw, 36vh); top: calc(var(--head) + var(--h1) + 4vh); }
+    .next { bottom: 10px; font-size: 1rem; }
+}

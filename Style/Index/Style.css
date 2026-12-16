@@ -308,3 +308,34 @@ section
         opacity: 1;
     }
 }
+
+/* 리마스터 버전으로 가는 플로팅 버튼 */
+#to-remaster {
+    position: fixed;
+    left: 24px;
+    bottom: 24px;
+    z-index: 10;
+
+    padding: 14px 24px;
+
+    border: 4px double #00005A;
+    border-radius: 50px;
+    background-color: white;
+
+    font-size: 110%;
+    line-height: 1;
+    letter-spacing: 1px;
+    color: #00008A;
+
+    animation: fadein 1s;
+    transition: all 0.5s;
+}
+#to-remaster:hover {
+    color: white;
+    background-color: #00008A;
+    box-shadow: 0 0 35px 0 cornflowerblue;
+}
+#to-remaster span::after {
+    content: "\2192";
+    margin-left: 8px;
+}
