@@ -16,5 +16,5 @@ onScrollRate(p => {
 
 // 원본처럼 들어오면 끝까지 저절로 스크롤된다. 사용자가 움직이면 멈춘다.
 addEventListener("load", () => {
-    if (scrollY === 0) scrollToRate(1, 4500);
+    if (scrollY === 0) scrollToRate(1, 3500);
 });

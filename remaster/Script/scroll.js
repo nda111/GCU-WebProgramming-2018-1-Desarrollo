@@ -13,11 +13,11 @@ let gliding = 0;
 for (const type of ["wheel", "touchstart", "pointerdown", "keydown"])
     addEventListener(type, () => cancelAnimationFrame(gliding), { passive: true });
 
-function scrollToRate(p, ms = 1800) {
+function scrollToRate(p, ms = 1400) {
     cancelAnimationFrame(gliding);
     if (calm.matches) return scrollTo(0, p * maxScroll());
 
-    if (touch.matches) ms *= .55;
+    if (touch.matches) ms *= .7;
     const from = getScroll(), begin = performance.now();
     gliding = requestAnimationFrame(function step(time) {
         const k = clamp((time - begin) / ms);

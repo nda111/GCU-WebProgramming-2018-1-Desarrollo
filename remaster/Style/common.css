@@ -139,3 +139,43 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* 한/영 전환 */
+html[lang="ko"] [lang="en"], html[lang="en"] [lang="ko"] { display: none; }
+#lang, #veil .lang-copy {
+    position: fixed;
+    left: var(--edge);
+    top: calc(var(--edge) + env(safe-area-inset-top));
+    z-index: 30;
+    width: 44px;
+    height: 44px;
+    padding: 6px;
+    color: var(--navy);
+}
+#lang { view-transition-name: lang; }
+/* 종이색 번짐: 평소 배경에서는 보이지 않고, 사진이나 글 위를 지날 때만 글자를 떼어 놓는다 */
+#lang svg { filter: drop-shadow(0 0 5px var(--paper)) drop-shadow(0 0 2px var(--paper)); }
+#veil .lang-copy { position: absolute; color: var(--on-veil); }
+:is(#lang, .lang-copy) svg { display: block; width: 100%; height: 100%; }
+:is(#lang, .lang-copy) .glyph { fill: currentColor; transition: fill-opacity .5s; }
+#lang .cut { fill: #000; stroke: #000; stroke-width: 3.6px; stroke-linejoin: round; transition: opacity .5s; }
+html[lang="ko"] .glyph.a, html[lang="en"] .glyph.ga { fill-opacity: .5; }
+html[lang="ko"] #lang .cut.a, html[lang="en"] #lang .cut.ga { opacity: 0; }
+html.snap :is(.glyph, .cut) { transition: none !important; }
+
+/* 마우스를 쓰는 기기에서만 평소에 반투명하다 */
+@media (hover: hover) and (pointer: fine) {
+    #lang, #veil .lang-copy { opacity: .5; transition: opacity .35s ease; }
+    #lang:hover, #lang:focus-visible { opacity: 1; }
+}
+@media (max-height: 480px) { #lang, #veil .lang-copy { top: 6px; } }
+
+/* 글은 화면 전체가 cross-fade되고, 버튼은 위의 자체 전환을 쓴다 */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .45s; }
+::view-transition-old(lang), ::view-transition-old(next) { display: none; }
+::view-transition-new(lang), ::view-transition-new(next) { animation: none; }
+
+/* 좁은 화면에서는 제목이 버튼을 비켜난다 */
+@media (max-width: 900px) {
+    .page-head h1 { padding-left: 40px; }
+}

@@ -8,12 +8,13 @@
     <link rel="icon" href="../Resources/icon/Desarrollo.png">
     <link rel="stylesheet" href="Style/common.css">
     <link rel="stylesheet" href="Style/index.css">
+    <script src="Script/lang.js"></script>
     <script src="Script/transition.js"></script>
 </head>
 
 <body>
     <div id="meter" aria-hidden="true"><i></i><span id="conf">0.000%</span></div>
-    <a id="to-original" class="pill" href="../">2018 원본</a>
+    <a id="to-original" class="pill" href="../"><span lang="ko">2018 원본</span><span lang="en">2018 original</span></a>
 
     <div class="stage">
         <div id="glows" aria-hidden="true">
@@ -25,7 +26,7 @@
             <div class="glow" style="--gx: 50%; --g1: rgb(107 255 119 / .3); --g2: rgb(100 149 237 / .22)"></div>
         </div>
 
-        <button id="logo" type="button" aria-label="Desarrollo, 처음으로">
+        <button id="logo" type="button" aria-label="Desarrollo, 처음으로" data-label-en="Desarrollo, back to start">
             <svg viewBox="-12 -8 3360 594" aria-hidden="true">
                 <defs><g id="logo-paths">
                     <path d="M-187.32,142.64a37.09,37.09,0,0,1,19.76,5.29q8.64,5.3,14.21,19.77l132,340.23q4.45,12.26-.27,21.45T-37,541.91a41.55,41.55,0,0,1-21.71.83q-10.59-2.54-15.59-16.43L-111,426.63H-265.28L-303.14,528q-4.47,12.81-14.2,15.3t-20.89-1.37q-10.57-3.9-15-12t0-20.33l132.53-341.9q5.55-14.47,13.92-19.77A35.67,35.67,0,0,1-187.32,142.64Zm-.56,68.5q-5.58,18.38-11.13,34.79t-13.37,37.59l-36.19,96.34h120.83l-35.63-96.34q-7.81-21.16-13.64-38.42T-187.88,211.14Z" transform="translate(1462.88 -52.64)"/>
@@ -57,11 +58,9 @@
         <div id="line"></div>
 
         <section class="scene" id="intro">
-            <button class="next pill" id="to-logo" type="button" data-go="1">한 번 눌러보세요</button>
         </section>
 
         <section class="scene" id="desarrollo">
-            <button class="next pill" type="button" data-go="2">다시 눌러보세요</button>
         </section>
 
         <section class="scene" id="profile">
@@ -71,7 +70,6 @@
                 <a class="item" href="History.html" style="--c: rgb(116, 255, 204)">History</a>
                 <a class="item" href="Gallery.html" style="--c: cornflowerblue">Gallery</a>
             </nav>
-            <button class="next pill" type="button" data-go="3">프로필 보고 한 번 더!</button>
         </section>
 
         <section class="scene" id="project">
@@ -81,7 +79,6 @@
                 <a class="item" href="https://blog.naver.com/nda111/221159959551" target="_blank" rel="noopener" style="--c: rgb(255, 86, 86)">Counter</a>
                 <a class="item" href="https://blog.naver.com/nda111/221205932345" target="_blank" rel="noopener" style="--c: rgb(185, 116, 255)">L_MSG</a>
             </nav>
-            <button class="next pill" type="button" data-go="4">이건 굳이...</button>
         </section>
 
         <section class="scene" id="cats">
@@ -105,14 +102,22 @@
                     <span>Roni</span>
                 </a>
             </nav>
-            <button class="next pill" type="button" data-go="5">곰먐곰먐곰먐</button>
         </section>
 
         <section class="scene" id="blog">
             <h1>Blog</h1>
             <a id="blog-item" class="pill" href="https://blog.naver.com/nda111" target="_blank" rel="noopener">DESARROLLO</a>
-            <button class="next pill" id="to-top" type="button">처음부터 해볼까요?</button>
         </section>
+
+        <!-- 장면마다 글과 모양이 이어서 바뀌는 버튼 -->
+        <button id="next" class="pill" type="button">
+            <span class="label"><span lang="ko">한 번 눌러보세요</span><span lang="en">Give it a click</span></span>
+            <span class="label"><span lang="ko">다시 눌러보세요</span><span lang="en">Click again</span></span>
+            <span class="label"><span lang="ko">프로필 보고 한 번 더!</span><span lang="en">See my profile, then once more!</span></span>
+            <span class="label"><span lang="ko">이건 굳이...</span><span lang="en">Not that you need this...</span></span>
+            <span class="label"><span lang="ko">곰먐곰먐곰먐</span><span lang="en">Meow meow meow</span></span>
+            <span class="label"><span lang="ko">처음부터 해볼까요?</span><span lang="en">Shall we start over?</span></span>
+        </button>
     </div>
 
     <script src="Script/scroll.js"></script>

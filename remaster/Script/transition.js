@@ -10,10 +10,22 @@
     veil.id = "veil";
     root.append(veil);
 
+    // 덮는 색 위에도 같은 자리에 언어 버튼 글자를 둔다. 덮개와 함께 잘리고 흐려지므로
+    // 어느 순간에도 아래 페이지의 글자와 색이 자연스럽게 이어진다.
+    const copy = document.createElement("div");
+    copy.className = "lang-copy";
+    copy.setAttribute("aria-hidden", "true");
+    copy.append(document.querySelector("#lang svg").cloneNode(true));
+    copy.querySelectorAll("mask").forEach(mask => mask.remove()); // 마스크는 원래 버튼의 것을 함께 쓴다
+    veil.append(copy);
+
     const cover = color => {
         veil.getAnimations().forEach(a => a.cancel());
         veil.style.background = color;
         veil.style.display = "block";
+        // 덮는 색의 밝기에 따라 글자를 남색이나 흰색으로
+        const [r, g, b] = getComputedStyle(veil).backgroundColor.match(/[\d.]+/g).map(Number);
+        veil.style.setProperty("--on-veil", r * .299 + g * .587 + b * .114 > 130 ? "var(--navy)" : "#fff");
     };
     const uncover = () => {
         veil.getAnimations().forEach(a => a.cancel());

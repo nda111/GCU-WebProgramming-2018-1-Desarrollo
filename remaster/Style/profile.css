@@ -1,4 +1,4 @@
-body { --accent: rgb(255 174 95); --accent-deep: #b25a00; height: 560vh; }
+body { --accent: rgb(255 174 95); --accent-deep: #b25a00; height: 454vh; }
 #wrap {
     position: absolute;
     inset: 5vh max(8vw, 44px) calc(var(--edge) + 4.2rem);
@@ -33,7 +33,10 @@ section {
 #laptop-icon .draw { stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--a, 0)); }
 @media (max-aspect-ratio: 1/1) {
     #wrap { inset-inline: 22px 40px; align-content: start; }
-    section { align-content: start; gap: 4vh 5vw; grid-template-rows: auto minmax(0, 44vh); }
+    section { align-content: start; gap: 4vh 4vw; grid-template: auto minmax(0, 44vh) / auto minmax(0, 1fr); }
+    #table { font-size: clamp(.8rem, 3.5vw, 1.2rem); }
+    #table td { padding-inline: .25em; }
+    #table td:first-child { white-space: normal; }
     #logo { width: 27vw; border-radius: 18px; padding: 6px; }
 }
 @media (max-height: 480px) {

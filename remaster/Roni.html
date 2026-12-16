@@ -8,6 +8,7 @@
     <link rel="icon" href="../Resources/icon/Desarrollo.png">
     <link rel="stylesheet" href="Style/common.css">
     <link rel="stylesheet" href="Style/cats.css">
+    <script src="Script/lang.js"></script>
     <script src="Script/transition.js"></script>
 </head>
 
@@ -20,42 +21,42 @@
         <section class="about">
             <img id="profile" src="img/roni-profile.webp" width="800" height="800" alt="Roni">
             <ul>
-                <li style="--i: 0">이름: <b>로니</b></li>
-                <li style="--i: 1">별명: <b>롸니, 론, 로니왕쟌님</b></li>
-                <li style="--i: 2">나이: <b>2살</b></li>
-                <li style="--i: 3">품종: <b>코리안 숏헤어</b></li>
-                <li style="--i: 4">무늬: <b>노란 태비</b></li>
-                <li style="--i: 5">성격: 소심소심...</li>
-                <li style="--i: 6">좋아하는 장난감: <b>데빌 스네이크</b></li>
-                <li style="--i: 7">매력 포인트<em class="red">♡</em>: <b><em class="yellow">☆금색☆</em> 눈</b></li>
+                <li style="--i: 0"><span lang="ko">이름: <b>로니</b></span><span lang="en">Name: <b>Roni</b></span></li>
+                <li style="--i: 1"><span lang="ko">별명: <b>롸니, 론, 로니왕쟌님</b></span><span lang="en">Nicknames: <b>Rwani, Ron, Prince Roni</b></span></li>
+                <li style="--i: 2"><span lang="ko">나이: <b>2살</b></span><span lang="en">Age: <b>2</b></span></li>
+                <li style="--i: 3"><span lang="ko">품종: <b>코리안 숏헤어</b></span><span lang="en">Breed: <b>Korean Shorthair</b></span></li>
+                <li style="--i: 4"><span lang="ko">무늬: <b>노란 태비</b></span><span lang="en">Coat: <b>Orange tabby</b></span></li>
+                <li style="--i: 5"><span lang="ko">성격: 소심소심...</span><span lang="en">Personality: <b>So, so shy...</b></span></li>
+                <li style="--i: 6"><span lang="ko">좋아하는 장난감: <b>데빌 스네이크</b></span><span lang="en">Favorite toy: <b>Devil Snake</b></span></li>
+                <li style="--i: 7"><span lang="ko">매력 포인트<em class="red">♡</em>: <b><em class="yellow">☆금색☆</em> 눈</b></span><span lang="en">Charms<em class="red">♡</em>: <b><em class="yellow">☆Golden☆</em> eyes</b></span></li>
             </ul>
         </section>
 
-        <section class="slideshow" aria-label="Roni 사진">
-                <img class="slide on" src="img/roni-00.webp" width="1500" height="1125" alt="Roni 사진 1" loading="lazy">
-                <img class="slide" src="img/roni-01.webp" width="1500" height="844" alt="Roni 사진 2" loading="lazy">
-                <img class="slide" src="img/roni-03.webp" width="1500" height="1125" alt="Roni 사진 3" loading="lazy">
-                <img class="slide" src="img/roni-04.webp" width="1500" height="1383" alt="Roni 사진 4" loading="lazy">
-                <img class="slide" src="img/roni-06.webp" width="1500" height="1125" alt="Roni 사진 5" loading="lazy">
-                <img class="slide" src="img/roni-07.webp" width="1125" height="1500" alt="Roni 사진 6" loading="lazy">
-                <img class="slide" src="img/roni-08.webp" width="1500" height="1125" alt="Roni 사진 7" loading="lazy">
-                <img class="slide" src="img/roni-09.webp" width="1125" height="1500" alt="Roni 사진 8" loading="lazy">
-                <img class="slide" src="img/roni-10.webp" width="1500" height="1125" alt="Roni 사진 9" loading="lazy">
-                <img class="slide" src="img/roni-11.webp" width="1500" height="1125" alt="Roni 사진 10" loading="lazy">
-            <button class="arrow prev" type="button" aria-label="이전 사진">&#10094;</button>
-            <button class="arrow next" type="button" aria-label="다음 사진">&#10095;</button>
+        <section class="slideshow" aria-label="Roni">
+                <img class="slide on" src="img/roni-00.webp" width="1500" height="1125" alt="Roni 1" loading="lazy">
+                <img class="slide" src="img/roni-01.webp" width="1500" height="844" alt="Roni 2" loading="lazy">
+                <img class="slide" src="img/roni-03.webp" width="1500" height="1125" alt="Roni 3" loading="lazy">
+                <img class="slide" src="img/roni-04.webp" width="1500" height="1383" alt="Roni 4" loading="lazy">
+                <img class="slide" src="img/roni-06.webp" width="1500" height="1125" alt="Roni 5" loading="lazy">
+                <img class="slide" src="img/roni-07.webp" width="1125" height="1500" alt="Roni 6" loading="lazy">
+                <img class="slide" src="img/roni-08.webp" width="1500" height="1125" alt="Roni 7" loading="lazy">
+                <img class="slide" src="img/roni-09.webp" width="1125" height="1500" alt="Roni 8" loading="lazy">
+                <img class="slide" src="img/roni-10.webp" width="1500" height="1125" alt="Roni 9" loading="lazy">
+                <img class="slide" src="img/roni-11.webp" width="1500" height="1125" alt="Roni 10" loading="lazy">
+            <button class="arrow prev" type="button" aria-label="이전 사진" data-label-en="Previous photo">&#10094;</button>
+            <button class="arrow next" type="button" aria-label="다음 사진" data-label-en="Next photo">&#10095;</button>
         </section>
         <div class="dots">
-            <button class="dot" type="button" aria-label="사진 1"></button>
-            <button class="dot" type="button" aria-label="사진 2"></button>
-            <button class="dot" type="button" aria-label="사진 3"></button>
-            <button class="dot" type="button" aria-label="사진 4"></button>
-            <button class="dot" type="button" aria-label="사진 5"></button>
-            <button class="dot" type="button" aria-label="사진 6"></button>
-            <button class="dot" type="button" aria-label="사진 7"></button>
-            <button class="dot" type="button" aria-label="사진 8"></button>
-            <button class="dot" type="button" aria-label="사진 9"></button>
-            <button class="dot" type="button" aria-label="사진 10"></button>
+            <button class="dot" type="button" aria-label="사진 1" data-label-en="Photo 1"></button>
+            <button class="dot" type="button" aria-label="사진 2" data-label-en="Photo 2"></button>
+            <button class="dot" type="button" aria-label="사진 3" data-label-en="Photo 3"></button>
+            <button class="dot" type="button" aria-label="사진 4" data-label-en="Photo 4"></button>
+            <button class="dot" type="button" aria-label="사진 5" data-label-en="Photo 5"></button>
+            <button class="dot" type="button" aria-label="사진 6" data-label-en="Photo 6"></button>
+            <button class="dot" type="button" aria-label="사진 7" data-label-en="Photo 7"></button>
+            <button class="dot" type="button" aria-label="사진 8" data-label-en="Photo 8"></button>
+            <button class="dot" type="button" aria-label="사진 9" data-label-en="Photo 9"></button>
+            <button class="dot" type="button" aria-label="사진 10" data-label-en="Photo 10"></button>
         </div>
     </main>
 

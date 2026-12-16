@@ -3,7 +3,7 @@ body {
     --head: 17vh;
     --h1: clamp(3rem, min(11vh, 13vw), 6rem);
     --side: clamp(20px, 8vw, 140px);
-    height: calc(100vh + (var(--stops) - 1) * 180vh);
+    height: calc(100vh + (var(--stops) - 1) * 138vh);
 }
 
 #logo {
@@ -139,19 +139,51 @@ body {
 }
 #blog-item:hover { box-shadow: 0 0 0 2px #6bff77, 0 0 100px #6bff77; }
 
-/* 다음 장면으로 가는 버튼 */
-.next {
+/* 다음 장면으로 가는 버튼: 컨테이너 하나의 크기와 위치가 장면 사이에서 이어지고, 글은 cross-fade된다.
+   --w, --h: 지금 크기, --q: 첫 장면 자리(0)에서 아래쪽 자리(1)까지 */
+#next {
+    --bottom: calc(5vh + env(safe-area-inset-bottom));
     position: absolute;
     left: 50%;
-    bottom: calc(5vh + env(safe-area-inset-bottom));
-    translate: -50% 0;
+    top: calc(62vh * (1 - var(--q, 0)) + (100% - var(--bottom) - var(--h)) * var(--q, 0));
     z-index: 5;
+    width: var(--w);
+    height: var(--h);
+    padding: 0;
+    overflow: hidden;
+    translate: -50% 0;
     font-family: TmonMonsori, "Pretendard Variable", sans-serif;
     font-size: clamp(1.1rem, 2.6vh, 1.5rem);
     color: var(--navy);
+    animation: nudge 2.4s ease-in-out infinite;
+    view-transition-name: next;
 }
-#intro .next { bottom: auto; top: 62vh; font-size: clamp(1.3rem, 3.4vh, 2rem); animation: nudge 2.4s ease-in-out infinite; }
-@keyframes nudge { 50% { margin-top: 10px; } }
+@keyframes nudge { 50% { translate: -50% calc((1 - var(--q, 0)) * 10px); } }
+#next .label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    display: grid;
+    justify-items: center;
+    align-items: center;
+    opacity: var(--a, 0);
+}
+#next .label:first-child { font-size: clamp(1.3rem, 3.4vh, 2rem); }
+/* 두 언어를 겹쳐 두고 함께 cross-fade한다 */
+#next .label > [lang] {
+    display: block;
+    grid-area: 1 / 1;
+    width: max-content;
+    max-width: calc(100vw - 64px);
+    padding: .7em 1.4em;
+    text-align: center;
+    line-height: 1.25;
+    white-space: normal;
+    transition: opacity .45s;
+}
+html[lang="ko"] #next [lang="en"], html[lang="en"] #next [lang="ko"] { opacity: 0; }
+#next.morph { transition: width .45s var(--ease), height .45s var(--ease), top .45s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease); }
 
 /* 세로로 긴 화면: 원을 삼각형과 2x2로 모은다 */
 @media (max-aspect-ratio: 1/1) {
@@ -170,14 +202,14 @@ body {
     #cats .item:nth-child(3) { --x: 0; --y: 1.24; }
     #cats .item:nth-child(4) { --x: 1.15; --y: 1.24; }
     #cats .item span { bottom: -1.5em; }
-    .next { bottom: calc(5.2rem + env(safe-area-inset-bottom)); }
+    #next { --bottom: calc(5.2rem + env(safe-area-inset-bottom)); }
 }
 /* 가로로 눕힌 휴대폰 */
 @media (max-height: 480px) {
     body { --head: 17vh; --h1: 2.8rem; }
     .items { top: calc(var(--head) + var(--h1) + 4vh); }
     #cats .items { --dia: min(20vw, 36vh); top: calc(var(--head) + var(--h1) + 4vh); }
-    .next { bottom: 10px; font-size: 1rem; }
+    #next { --bottom: 10px; font-size: 1rem; }
 }
 
 /* 터치는 한 번에 멀리 움직이므로 스크롤 길이를 줄인다 */

@@ -13,8 +13,35 @@ const strokes = [...logo.querySelectorAll(".ink path")].map(path => {
 const lines = [[0, 0], [0, 0], [0, .5], [.5, .5], [0, 1], [.4, .2]];
 const mix = (a, b, x) => a + (b - a) * x;
 
+// 아래쪽 버튼: 글마다 필요한 크기를 재 두고, 이웃한 두 크기 사이를 잇는다
+const next = document.getElementById("next");
+const labels = [...next.querySelectorAll(".label")];
+let sizes = [], here = 0;
+
+function measure() {
+    sizes = labels.map(label => {
+        const text = label.querySelector(`[lang="${document.documentElement.lang}"]`);
+        return [text.offsetWidth, text.offsetHeight];
+    });
+}
+function drawNext(t) {
+    const i = Math.min(LAST - 1, Math.floor(t));
+    const k = smooth(t - i);
+    const [w, h] = [0, 1].map(n => mix(sizes[i][n], sizes[i + 1][n], k));
+    next.style.setProperty("--w", w + "px");
+    next.style.setProperty("--h", h + "px");
+    next.style.setProperty("--q", i ? 1 : k);
+    here = Math.round(t);
+    labels.forEach((label, n) => {
+        label.style.setProperty("--a", n === i ? 1 - k : n === i + 1 ? k : 0);
+    });
+    // 화면에는 글이 겹쳐 있으므로 읽어 주는 이름은 따로 정한다
+    next.setAttribute("aria-label", labels[here].querySelector(`[lang="${document.documentElement.lang}"]`).textContent);
+}
+
 function draw(p) {
     const t = p * LAST;
+    drawNext(t);
 
     scenes.forEach((scene, i) => {
         const d = t - i;
@@ -43,14 +70,28 @@ function draw(p) {
     line.style.left = side + span * mix(lines[i][0], lines[i + 1][0], k) + "px";
     line.style.width = span * mix(lines[i][1], lines[i + 1][1], k) + "px";
 }
+measure();
 onScrollRate(draw);
 
-document.querySelectorAll("[data-go]").forEach(button =>
-    button.addEventListener("click", () => scrollToRate(button.dataset.go / LAST)));
+function remeasure() {
+    measure();
+    drawNext(getScroll() * LAST);
+}
+// 크기 변경은 그리기 전에 다시 재야 하므로 먼저(capture) 처리한다
+addEventListener("resize", remeasure, true);
+document.fonts.ready.then(remeasure);
+document.fonts.addEventListener("loadingdone", remeasure);
+document.addEventListener("langchange", () => {
+    next.classList.add("morph");
+    remeasure();
+    setTimeout(() => next.classList.remove("morph"), 500);
+});
 
 function onReturn() {
-    scrollToRate(0, 2600);
-    document.getElementById("to-logo").textContent = "한 번 더 해보실래요?";
+    scrollToRate(0, 2000);
+    labels[0].innerHTML =
+        '<span lang="ko">한 번 더 해보실래요?</span><span lang="en">Want to go again?</span>';
+    remeasure();
 }
 logo.addEventListener("click", onReturn);
-document.getElementById("to-top").addEventListener("click", onReturn);
+next.addEventListener("click", () => here === LAST ? onReturn() : scrollToRate((here + 1) / LAST));

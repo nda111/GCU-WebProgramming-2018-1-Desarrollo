@@ -1,4 +1,4 @@
-body { height: calc(100vh + (var(--n) - 1) * 90vh); }
+body { height: calc(100vh + (var(--n) - 1) * 69vh); }
 body.history { --accent: rgb(0 214 143); --accent-deep: #00754d; }
 #wrap {
     position: absolute;
