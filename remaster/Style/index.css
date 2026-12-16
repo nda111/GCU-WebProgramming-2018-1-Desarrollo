@@ -18,7 +18,6 @@ body {
 }
 #logo svg { display: block; width: 100%; overflow: visible; }
 #logo svg { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 13px; }
-#logo .ghost { stroke: rgb(0 0 90 / .09); }
 #logo .ink { stroke: var(--navy); }
 
 /* 장면: --v는 보이는 정도, --d는 장면 중심에서 벗어난 거리 */
@@ -145,7 +144,7 @@ body {
     --bottom: calc(5vh + env(safe-area-inset-bottom));
     position: absolute;
     left: 50%;
-    top: calc(62vh * (1 - var(--q, 0)) + (100% - var(--bottom) - var(--h)) * var(--q, 0));
+    top: calc((50% - var(--h) / 2) * (1 - var(--q, 0)) + (100% - var(--bottom) - var(--h)) * var(--q, 0));
     z-index: 5;
     width: var(--w);
     height: var(--h);
@@ -183,6 +182,28 @@ body {
     transition: opacity .45s;
 }
 html[lang="ko"] #next [lang="en"], html[lang="en"] #next [lang="ko"] { opacity: 0; }
+#next.held { transform: translateY(-3px); box-shadow: 0 2px 4px rgb(0 0 90 / .1), 0 18px 44px rgb(0 0 90 / .22); }
+
+/* 버튼을 따라가는 커서 (cursor.js) */
+#dot { position: fixed; left: 0; top: 0; z-index: 200; pointer-events: none; }
+#dot::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: -9px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid #fff;
+    background: cornflowerblue;
+    box-shadow: 0 2px 8px rgb(0 0 90 / .35);
+    scale: 0;
+    transition: scale .2s var(--ease);
+}
+html.cursor-off #dot::before { scale: 1; }
+html.cursor-off, html.cursor-off * { cursor: none !important; }
+html.riding > * { pointer-events: none; }
+
 #next.morph { transition: width .45s var(--ease), height .45s var(--ease), top .45s var(--ease), transform .4s var(--ease), box-shadow .4s var(--ease); }
 
 /* 세로로 긴 화면: 원을 삼각형과 2x2로 모은다 */

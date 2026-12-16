@@ -35,6 +35,7 @@ function drawNext(t) {
     labels.forEach((label, n) => {
         label.style.setProperty("--a", n === i ? 1 - k : n === i + 1 ? k : 0);
     });
+    rider.sync();
     // 화면에는 글이 겹쳐 있으므로 읽어 주는 이름은 따로 정한다
     next.setAttribute("aria-label", labels[here].querySelector(`[lang="${document.documentElement.lang}"]`).textContent);
 }
@@ -51,6 +52,9 @@ function draw(p) {
         scene.style.setProperty("--d", d); // 멈추는 구간 없이 계속 움직인다
         scene.classList.toggle("on", v > 0);
     });
+
+    // 처음에는 버튼만 있고, 로고는 아직 없다
+    logo.style.visibility = t < .01 ? "hidden" : "visible";
 
     // 로고: 첫 구간에서 그려지고, 다음 구간에서 머리글 자리로 올라간다
     for (const { path, length } of strokes)
@@ -94,4 +98,15 @@ function onReturn() {
     remeasure();
 }
 logo.addEventListener("click", onReturn);
-next.addEventListener("click", () => here === LAST ? onReturn() : scrollToRate((here + 1) / LAST));
+
+// 이동하는 도중에 또 누르면 가려던 곳의 다음으로 간다
+let aim = 0, arrive = 0;
+next.addEventListener("click", event => {
+    rider.start(event);
+    const now = performance.now() < arrive ? aim : here;
+    aim = now === LAST ? 0 : now + 1;
+    arrive = performance.now() + 1400;
+    if (aim) scrollToRate(aim / LAST);
+    else onReturn();
+});
+for (const type of ["wheel", "keydown"]) addEventListener(type, () => arrive = 0, { passive: true });
